@@ -60,7 +60,7 @@
   <aside class="prail">
     <div class="prail-in">
       <div class="pstats"><div class="pstat"><b class="mono">0.800</b><span>accuracy, 2,000 decisions</span></div><div class="pstat"><b class="mono">0.038</b><span>confidence calibration error</span></div><div class="pstat"><b class="mono">1 in 3</b><span>decisions settled by the 0.8B</span></div><div class="pstat"><b class="mono">0.076</b><span>KL divergence, best fine-tuned entry</span></div></div>
-      <nav class="toc" aria-label="On this page"><span class="mono">On this page</span><a href="#shots">Demo and screenshots</a><a href="#s0">What it is</a><a href="#s1">How it works</a><a href="#s2">What it measured</a><a href="#s3">What it does not claim</a></nav>
+      <nav class="toc" aria-label="On this page"><span class="mono">On this page</span><a href="#shots">Demo and screenshots</a><a href="#s0">What it is</a><a href="#s1">How it works</a><a href="#s2">What it measured</a><a href="#s3">Scope</a></nav>
       <div class="rlinks"><a class="rlink" href="https://github.com/Aprameya-C-V/pramana" target="_blank" rel="noreferrer">Repository <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rlink" href="https://huggingface.co/apracv" target="_blank" rel="noreferrer">Model cards <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rlink" href="../reports/pramana/index.html">Full report <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </aside>
@@ -82,7 +82,7 @@
 </tbody>
 </table>
 <p class="small" style="margin-top:12px">Typed Decisions benchmark: 400 test cases, 2,000 decisions, four workflows. Pramana is trained on the train split, so it is compared with other fine-tuned entries, not zero-shot rows.</p></div></section>
-<section class="pblock reveal" id="s3"><h2><span class="mono">04</span>What it does not claim</h2><div class="prose"><p>The 3-4B board entries still edge out Pramana on raw accuracy. The claim here is calibration and cost, not a state-of-the-art score: the lowest KL and Brier of any fine-tuned entry listed, with a cascade that keeps accuracy while leaving the larger model idle for a third of decisions.</p></div></section>
+<section class="pblock reveal" id="s3"><h2><span class="mono">04</span>Scope</h2><div class="prose"><p>The 3-4B board entries still edge out Pramana on raw accuracy. The claim here is calibration and cost, not a state-of-the-art score: the lowest KL and Brier of any fine-tuned entry listed, with a cascade that keeps accuracy while leaving the larger model idle for a third of decisions.</p></div></section>
     <div class="pend reveal">
       <a class="report-cta" href="../reports/pramana/index.html">Read the full report <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="pnav">

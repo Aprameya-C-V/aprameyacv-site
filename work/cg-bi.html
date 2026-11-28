@@ -60,7 +60,7 @@
   <aside class="prail">
     <div class="prail-in">
       <div class="pstats"><div class="pstat"><b class="mono">92.3%</b><span>critical-defect recall</span></div><div class="pstat"><b class="mono">47%</b><span>of the strong tier's cost</span></div><div class="pstat"><b class="mono">25.3%</b><span>exact match, best of any tier</span></div><div class="pstat"><b class="mono">0.424</b><span>class F1</span></div></div>
-      <nav class="toc" aria-label="On this page"><span class="mono">On this page</span><a href="#shots">Demo and screenshots</a><a href="#s0">What it is</a><a href="#s1">How it works</a><a href="#s2">What it measured</a><a href="#s3">What it does not claim</a></nav>
+      <nav class="toc" aria-label="On this page"><span class="mono">On this page</span><a href="#shots">Demo and screenshots</a><a href="#s0">What it is</a><a href="#s1">How it works</a><a href="#s2">What it measured</a><a href="#s3">Scope</a></nav>
       <div class="rlinks"><a class="rlink" href="https://github.com/Aprameya-C-V/cg-bi" target="_blank" rel="noreferrer">Repository <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rlink" href="../reports/cg-bi/index.html">Full report <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </aside>
@@ -70,7 +70,7 @@
 <section class="pblock reveal" id="s1"><h2><span class="mono">02</span>How it works</h2><div class="prose"><ul>
 <li><strong>75 real drone images</strong> across a fixed six-class taxonomy, one call per image unless escalated.</li>
 <li><strong>A confidence gate.</strong> A cheap multimodal model labels every image; anything below 0.9 confidence, 36% of the set, goes to a stronger model.</li>
-<li><strong>Costed per thousand images</strong>, with p50 latency, so a quality win that nobody can afford shows up as one.</li>
+<li><strong>Costed per thousand images</strong>, with p50 latency, with cost per thousand images reported next to quality.</li>
 </ul></div></section>
 <section class="pblock reveal" id="s2"><h2><span class="mono">03</span>What it measured</h2><div class="prose"><table>
 <thead><tr><th>Tier</th><th class="num">Exact set</th><th class="num">Class F1</th><th class="num">Critical recall</th><th class="num">Cost / 1,000</th></tr></thead>
@@ -80,8 +80,8 @@
 <tr><td><strong>Routed cascade</strong></td><td class="num"><strong>25.3%</strong></td><td class="num"><strong>0.424</strong></td><td class="num"><strong>92.3%</strong></td><td class="num"><strong>$1.73</strong></td></tr>
 </tbody>
 </table>
-<p style="margin-top:14px">The cascade beats both single tiers on exact match and F1, holds 92.3% critical-defect recall, and costs 47% of the strong tier alone. The strong tier is accurate but expensive; the cheap tier alone misses half the critical defects.</p></div></section>
-<section class="pblock reveal" id="s3"><h2><span class="mono">04</span>What it does not claim</h2><div class="prose"><p>One seed, 75 images, and no healthy-blade class, so this is not a claim that inspection can be automated. The cascade drafts a finding for an engineer to approve or correct.</p></div></section>
+<p style="margin-top:14px">The cascade beats both single tiers on exact match and F1, holds 92.3% critical-defect recall, and costs 47% of the strong tier alone. The strong tier is accurate at higher cost; the cheaper tier alone recovers half the critical defects.</p></div></section>
+<section class="pblock reveal" id="s3"><h2><span class="mono">04</span>Scope</h2><div class="prose"><p>One seed, 75 images, and no healthy-blade class, so this is not a claim that inspection can be automated. The cascade drafts a finding for an engineer to approve or correct.</p></div></section>
     <div class="pend reveal">
       <a class="report-cta" href="../reports/cg-bi/index.html">Read the full report <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="pnav">

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demand forecasting: Forecasts that stay honest after deployment | Aprameya C V</title>
+<title>Demand forecasting: Demand forecasting with drift monitoring | Aprameya C V</title>
 <meta name="description" content="An MLOps reference implementation: contracts validate the input, a gate decides what reaches production, and a drift monitor opens the retraining issue.">
 <meta name="theme-color" content="#f3f1eb">
-<meta property="og:title" content="Demand forecasting: Forecasts that stay honest after deployment | Aprameya C V">
+<meta property="og:title" content="Demand forecasting: Demand forecasting with drift monitoring | Aprameya C V">
 <meta property="og:description" content="An MLOps reference implementation: contracts validate the input, a gate decides what reaches production, and a drift monitor opens the retraining issue.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://aprameyacv.com/work/demand-forecasting">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aprameyacv.com/assets/og.jpg">
 <meta name="author" content="Aprameya C V">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aprameya C V","item":"https://aprameyacv.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://aprameyacv.com/#work"},{"@type":"ListItem","position":3,"name":"Demand forecasting","item":"https://aprameyacv.com/work/demand-forecasting"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Demand forecasting: Forecasts that stay honest after deployment","description":"An MLOps reference implementation: contracts validate the input, a gate decides what reaches production, and a drift monitor opens the retraining issue.","url":"https://aprameyacv.com/work/demand-forecasting","codeRepository":"https://github.com/Aprameya-C-V/demand-forecasting-platform","author":{"@type":"Person","name":"Aprameya C V","url":"https://aprameyacv.com/"},"programmingLanguage":"Python"}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aprameya C V","item":"https://aprameyacv.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://aprameyacv.com/#work"},{"@type":"ListItem","position":3,"name":"Demand forecasting","item":"https://aprameyacv.com/work/demand-forecasting"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Demand forecasting: Demand forecasting with drift monitoring","description":"An MLOps reference implementation: contracts validate the input, a gate decides what reaches production, and a drift monitor opens the retraining issue.","url":"https://aprameyacv.com/work/demand-forecasting","codeRepository":"https://github.com/Aprameya-C-V/demand-forecasting-platform","author":{"@type":"Person","name":"Aprameya C V","url":"https://aprameyacv.com/"},"programmingLanguage":"Python"}]</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,7 @@
   <div class="wrap">
     <p class="crumb mono"><a href="/#work">Work</a><span>/</span>05</p>
     <h1>Demand forecasting</h1>
-    <p class="ptag">Forecasts that stay honest after deployment</p>
+    <p class="ptag">Demand forecasting with drift monitoring</p>
     <p class="psub">An MLOps reference implementation: contracts validate the input, a gate decides what reaches production, and a drift monitor opens the retraining issue.</p>
     <p class="pres"><b>Result</b>WAPE 0.218 on a held-out window, interval coverage 0.794 against a nominal 0.80, and p99 latency of 4.3 ms at 570 req/s.</p>
     <div class="ptags"><span class="tag mono">Python</span><span class="tag mono">LightGBM</span><span class="tag mono">FastAPI</span><span class="tag mono">GitHub Actions</span></div>
@@ -60,7 +60,7 @@
   <aside class="prail">
     <div class="prail-in">
       <div class="pstats"><div class="pstat"><b class="mono">0.218</b><span>WAPE, held-out</span></div><div class="pstat"><b class="mono">0.794</b><span>interval coverage, nominal 0.80</span></div><div class="pstat"><b class="mono">4.3 ms</b><span>p99 serve latency</span></div><div class="pstat"><b class="mono">570 req/s</b><span>one process, four clients</span></div></div>
-      <nav class="toc" aria-label="On this page"><span class="mono">On this page</span><a href="#shots">Demo and screenshots</a><a href="#s0">What it is</a><a href="#s1">How it works</a><a href="#s2">What it measured</a><a href="#s3">What it does not claim</a></nav>
+      <nav class="toc" aria-label="On this page"><span class="mono">On this page</span><a href="#shots">Demo and screenshots</a><a href="#s0">What it is</a><a href="#s1">How it works</a><a href="#s2">What it measured</a><a href="#s3">Scope</a></nav>
       <div class="rlinks"><a class="rlink" href="https://github.com/Aprameya-C-V/demand-forecasting-platform" target="_blank" rel="noreferrer">Repository <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rlink" href="../reports/demand-forecasting/index.html">Full report <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </aside>
@@ -82,7 +82,7 @@
 <tr><td>Throughput</td><td class="num">570 req/s</td><td>four concurrent clients, one process</td></tr>
 </tbody>
 </table></div></section>
-<section class="pblock reveal" id="s3"><h2><span class="mono">04</span>What it does not claim</h2><div class="prose"><p>One run per configuration, no tuning on the test window, and errors below the 5% noise floor are not claimed. It is a reference implementation on public data, not a production deployment.</p></div></section>
+<section class="pblock reveal" id="s3"><h2><span class="mono">04</span>Scope</h2><div class="prose"><p>One run per configuration, no tuning on the test window, and errors below the 5% noise floor are not claimed. It is a reference implementation on public data, not a production deployment.</p></div></section>
     <div class="pend reveal">
       <a class="report-cta" href="../reports/demand-forecasting/index.html">Read the full report <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="pnav">
