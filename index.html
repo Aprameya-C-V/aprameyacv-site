@@ -50,7 +50,7 @@
     <div class="hero-copy">
       <h1 class="name">Aprameya <span>C V</span></h1>
       <p class="role">AI engineer building agentic and generative AI systems, from discovery to production.</p>
-      <p class="lede">I build agentic and retrieval systems for public-sector and enterprise customers: multi-agent workflows, hybrid search, and the serving layer that runs them.</p>
+      <p class="lede">I build AI systems end to end: agents, retrieval, model serving, and the cloud infrastructure under them.</p>
       <div class="cta-row">
         <a class="btn" href="#work" data-magnet>See the work <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
@@ -120,7 +120,9 @@
   <div class="wrap">
     <div class="sec-head">
       <div><p class="eyebrow mono">03 / Work</p><h2>Selected work</h2></div>
-      <div class="chips" role="group" aria-label="Filter projects"><button class="chip is-on" data-filter="all" type="button">All</button><button class="chip" data-filter="inference" type="button">Inference</button><button class="chip" data-filter="retrieval" type="button">Retrieval</button><button class="chip" data-filter="training" type="button">Training</button><button class="chip" data-filter="vision" type="button">Vision</button><button class="chip" data-filter="mlops" type="button">MLOps</button></div>
+      <div class="chips" role="group" aria-label="Filter projects"><button class="chip is-on" data-filter="all" type="button">All</button><button class="chip" data-filter="inference" type="button">Inference</button><button class="chip" data-filter="retrieval" type="button">Retrieval</button><button class="chip" data-filter="training" type="button">Training</button><button class="chip" data-filter="vision" type="button">Vision</button><button class="chip" data-filter="mlops" type="button">MLOps</button>
+          <button class="chip" data-filter="agents" type="button">Agents</button>
+          <button class="chip" data-filter="data" type="button">Data</button></div>
     </div>
     <div class="wlist" id="wlist">
       <a class="wrow reveal" href="work/pramana.html" data-cat="training" style="--i:0">
@@ -173,6 +175,27 @@
         <span class="wmetric"><b class="mono">0.218</b><i class="mono">WAPE</i></span>
         <span class="wgo"><svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
+      <a class="wrow reveal" href="https://github.com/Aprameya-C-V/agentic-supply-chain-operations-platform" target="_blank" rel="noreferrer" data-cat="agents" style="--i:5">
+        <span class="widx mono">06</span>
+        <span class="wmain">
+          <span class="wtitle">Supply chain platform</span>
+          <span class="wdesc">Five-stage multi-agent workflow with a natural-language control room and an evaluation harness.</span>
+          <span class="wstack mono">LangGraph &middot; Deep Agents &middot; FastAPI</span>
+        </span>
+        <span class="wmetric"><b class="mono">5</b><i class="mono">stages</i></span>
+        <span class="wgo"><svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="wrow reveal" href="https://github.com/Aprameya-C-V/autonomous-clinical-data-pipeline" target="_blank" rel="noreferrer" data-cat="data" style="--i:6">
+        <span class="widx mono">07</span>
+        <span class="wmain">
+          <span class="wtitle">Clinical data pipeline</span>
+          <span class="wdesc">HL7v2 and FHIR R4 ingestion with ICD-10-CM and SNOMED-CT mapping, and DuckDB analytics over the result.</span>
+          <span class="wstack mono">Python &middot; FHIR &middot; DuckDB</span>
+        </span>
+        <span class="wmetric"><b class="mono">2</b><i class="mono">standards</i></span>
+        <span class="wgo"><svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+
     </div>
     <p class="empty" hidden>No projects in this group yet.</p>
     <p class="note">Also built: a five-stage <a href="https://github.com/Aprameya-C-V/agentic-supply-chain-operations-platform">multi-agent supply chain platform</a>, a K3s <a href="https://github.com/Aprameya-C-V/edge-ai-inference-engine-k3s">edge inference engine</a>, and a clinical <a href="https://github.com/Aprameya-C-V/autonomous-clinical-data-pipeline">data pipeline</a>.</p>
