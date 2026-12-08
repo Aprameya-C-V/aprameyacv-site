@@ -5,6 +5,7 @@ Pages are generated so the head, nav and footer stay identical everywhere.
 Run: python3 build.py
 """
 import hashlib
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -820,7 +821,15 @@ def extras():
 
 
 def build():
-    (ROOT / "index.html").write_text(home(), encoding="utf-8")
+    # index.html has been edited by hand since this generator last ran, so a plain
+    # build would silently revert the live copy. Refuse unless forced.
+    index = ROOT / "index.html"
+    if index.exists() and "--force" not in sys.argv:
+        if index.read_text(encoding="utf-8") != home():
+            print("index.html differs from what this script generates.")
+            print("Refusing to overwrite it. Run with --force to regenerate from build.py.")
+            return
+    index.write_text(home(), encoding="utf-8")
     work = ROOT / "work"
     work.mkdir(exist_ok=True)
     for p in PROJECTS:
