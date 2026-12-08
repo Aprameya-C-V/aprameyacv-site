@@ -60,7 +60,7 @@
   <aside class="prail">
     <div class="prail-in">
       <div class="pstats"><div class="pstat"><b class="mono">78 &rarr; 175</b><span>tokens/s at concurrency 1</span></div><div class="pstat"><b class="mono">800 &rarr; 1199</b><span>tokens/s at concurrency 16</span></div><div class="pstat"><b class="mono">1.09 &rarr; 0.94 s</b><span>p99 time to first token</span></div><div class="pstat"><b class="mono">0.940 &rarr; 0.935</b><span>GSM8K, unchanged</span></div></div>
-      <nav class="toc" aria-label="On this page"><span class="mono">On this page</span><a href="#shots">Demo and screenshots</a><a href="#s0">What it is</a><a href="#s1">How it works</a><a href="#s2">What it measured</a><a href="#s3">The baseline fix</a></nav>
+      <nav class="toc" aria-label="On this page"><span class="mono">On this page</span><a href="#shots">Demo and screenshots</a><a href="#s0">What it is</a><a href="#s1">How it works</a><a href="#s2">What it measured</a><a href="#s3">The baseline fix</a><a href="#s4">Limits</a></nav>
       <div class="rlinks"><a class="rlink" href="https://github.com/Aprameya-C-V/speclane" target="_blank" rel="noreferrer">Repository <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rlink" href="../reports/speclane/index.html">Full report <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     </div>
   </aside>
@@ -71,6 +71,7 @@
 <li><strong>A baseline you can reproduce.</strong> Engine defaults plus only the flags needed to start, fixed 16,384-token context.</li>
 <li><strong>Two workloads.</strong> <span class="mono">shared_prefix</span> and <span class="mono">agent_sessions</span>, swept at concurrency 1 and 16 through a closed-loop load generator that records TTFT, TPOT and throughput.</li>
 <li><strong>A quality guard.</strong> 200 fixed GSM8K questions, temperature 0, exact match, so a throughput win cannot hide an accuracy loss.</li>
+<li><strong>A run you can rebuild.</strong> Profiles, workloads, the sweep runner and raw per-run results ship in the repository, and the tables are generated from those files.</li>
 </ul></div></section>
 <section class="pblock reveal" id="s2"><h2><span class="mono">03</span>What it measured</h2><div class="prose"><table>
 <thead><tr><th>Profile</th><th class="num">c = 1</th><th class="num">c = 16</th><th class="num">p99 TTFT</th></tr></thead>
@@ -84,6 +85,13 @@
 </table>
 <p style="margin-top:14px">The models' built-in multi-token-prediction head is the lever. The FP8 KV cache, which is usually recommended, reduced throughput and raised tail latency at this scale. Quality moved by one and two questions out of 200, inside noise.</p></div></section>
 <section class="pblock reveal" id="s3"><h2><span class="mono">04</span>The baseline fix</h2><div class="prose"><p>Vanilla vLLM cannot start the 27B on an H100: the default <span class="mono">max_num_seqs</span> of 1024 exceeds the 745 recurrent-state cache blocks that fit beside the weights. Setting it to 512 resolves it and became part of the baseline. An earlier agent-harness pilot that scored zero was traced to a missing tool-calling flag, not to the model, and is written up as a withdrawn result.</p></div></section>
+<section class="pblock reveal" id="s4"><h2><span class="mono">05</span>Limits</h2><div class="prose"><ul>
+<li><strong>Variance.</strong> Baselines reproduced within about 2% across separate boots, so differences below about 5% are not claimed.</li>
+<li><strong>Scope.</strong> Two models on one GPU each: Qwen3.8-27B-FP8 on an H100 and Qwen3.5-9B on an L40S. There is no multi-node or tensor-parallel claim.</li>
+<li><strong>Traffic.</strong> Closed-loop synthetic workloads shaped like agent sessions, not production logs.</li>
+<li><strong>Quality.</strong> A 200-question GSM8K guard catches a large accuracy loss, not subtle regressions.</li>
+<li><strong>What is not new.</strong> Speculative decoding, the FP8 KV cache and scheduler limits are existing vLLM features; this is a serving configuration with a verification run behind it, not a new method.</li>
+</ul></div></section>
     <div class="pend reveal">
       <a class="report-cta" href="../reports/speclane/index.html">Read the full report <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="pnav">
