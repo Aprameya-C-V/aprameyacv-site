@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pramana: Open-source decision models with calibrated confidence | Aprameya C V</title>
-<meta name="description" content="Small open models that return a probability for every option plus a separate confidence score.">
+<title>Pramana: open-source decision models with a confidence score | Aprameya C V</title>
+<meta name="description" content="Two small open models that give a probability for every option and a separate confidence score.">
 <meta name="theme-color" content="#f3f1eb">
-<meta property="og:title" content="Pramana: Open-source decision models with calibrated confidence | Aprameya C V">
-<meta property="og:description" content="Small open models that return a probability for every option plus a separate confidence score.">
+<meta property="og:title" content="Pramana: open-source decision models with a confidence score | Aprameya C V">
+<meta property="og:description" content="Two small open models that give a probability for every option and a separate confidence score.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://aprameyacv.com/work/pramana">
 <meta property="og:url" content="https://aprameyacv.com/work/pramana">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://aprameyacv.com/assets/og.jpg">
 <meta name="author" content="Aprameya C V">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aprameya C V","item":"https://aprameyacv.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://aprameyacv.com/#work"},{"@type":"ListItem","position":3,"name":"Pramana","item":"https://aprameyacv.com/work/pramana"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Pramana: Open-source decision models with calibrated confidence","description":"Small open models that return a probability for every option plus a separate confidence score.","url":"https://aprameyacv.com/work/pramana","codeRepository":"https://github.com/Aprameya-C-V/pramana","author":{"@type":"Person","name":"Aprameya C V","url":"https://aprameyacv.com/"},"programmingLanguage":"Python"}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aprameya C V","item":"https://aprameyacv.com/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://aprameyacv.com/#work"},{"@type":"ListItem","position":3,"name":"Pramana","item":"https://aprameyacv.com/work/pramana"}]},{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Pramana: open-source decision models with a confidence score","description":"Small open models that return a probability for every option plus a separate confidence score.","url":"https://aprameyacv.com/work/pramana","codeRepository":"https://github.com/Aprameya-C-V/pramana","author":{"@type":"Person","name":"Aprameya C V","url":"https://aprameyacv.com/"},"programmingLanguage":"Python"}]</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,9 +49,9 @@
   <div class="wrap">
     <p class="crumb mono"><a href="/#work">Work</a><span>/</span>01</p>
     <h1>Pramana</h1>
-    <p class="ptag">Open-source decision models with calibrated confidence</p>
-    <p class="psub">Small open models that return a probability for every option plus a separate confidence score.</p>
-    <p class="pres"><b>Result</b>80% accuracy across 2,000 decisions, a confidence score with 0.038 calibration error, and one decision in three settled by the 0.8B model.</p>
+    <p class="ptag">Open-source decision models with a confidence score</p>
+    <p class="psub">Two small open models that give a probability for every option and a separate confidence score.</p>
+    <p class="pres"><b>Result</b>80% accuracy over 2,000 decisions, confidence that matches accuracy to within 0.038, and one decision in three handled by the 0.8B model.</p>
     <div class="ptags"><span class="tag mono">Python</span><span class="tag mono">LoRA</span><span class="tag mono">Hugging Face</span><span class="tag mono">A100</span></div>
   </div>
 </header>
@@ -66,12 +66,12 @@
   </aside>
   <article class="pbody">
 <details class="acc" id="shots"><summary>Demo, screenshots and figures</summary><div class="acc-body"><div class="shots"><figure class="shot lead vid"><div class="frame"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">27 s demo &middot; source, terminal, live page</span></div><div class="vwrap"><video controls muted loop playsinline preload="metadata" poster="../assets/video/pramana.jpg" aria-label="Screen demo of the pramana project: the source code, a real terminal run and the live report"><source src="../assets/video/pramana.mp4" type="video/mp4"></video></div><figcaption>A walkthrough of the project: the source code, a terminal run and the live page.</figcaption></figure><figure class="shot"><div class="frame"><span class="dots"><i></i><i></i><i></i></span><span class="url mono">aprameyacv.com/reports/pramana/</span></div><a href="../reports/pramana/index.html" aria-label="Open the full report"><img src="../assets/shots/pramana-report.jpg" width="1440" height="1400" alt="Screenshot of the Pramana technical report showing KL, Brier, confidence ECE and accuracy cards" loading="eager" decoding="async"></a><figcaption>Technical report: headline numbers and summary.</figcaption></figure><figure class="shot"><a href="../reports/pramana/index.html" aria-label="Open the full report"><img src="../assets/shots/pramana-results.jpg" width="1440" height="1100" alt="Screenshot of the Pramana results table comparing accuracy, KL, Brier and ECE with other models" loading="lazy" decoding="async"></a><figcaption>Results table against other fine-tuned models on Typed Decisions.</figcaption></figure></div></div></details>
-<section class="pblock reveal" id="s0"><h2><span class="mono">01</span>What it is</h2><div class="prose"><p>Pramana takes one piece of unstructured state and a typed question, and returns a probability over every option rather than a single label. Each answer carries two outputs from the same logits: a calibrated probability, and a separate confidence score that tracks whether the top answer is actually right.</p>
-<p>Two models ship: Pramana-2B and Pramana-0.8B, both trained from Qwen bases and published on Hugging Face with their calibration files and predictions.</p></div></section>
+<section class="pblock reveal" id="s0"><h2><span class="mono">01</span>What it is</h2><div class="prose"><p>Pramana takes a document or record and a question with a fixed set of options, and returns a probability for every option instead of picking one. Each answer has two parts: a probability for each option, and a separate confidence score that says how likely the top answer is to be right.</p>
+<p>Two models ship, Pramana-2B and Pramana-0.8B. Both are built on Qwen bases and published on Hugging Face with their calibration files and predictions.</p></div></section>
 <section class="pblock reveal" id="s1"><h2><span class="mono">02</span>How it works</h2><div class="prose"><ul>
-<li><strong>Soft gold training.</strong> Fine-tuned with LoRA against soft labels and a Brier term, so the probabilities come out calibrated without a post-hoc temperature. The fitted temperature lands between 1.00 and 1.05.</li>
-<li><strong>Decoupled calibration.</strong> One set of logits, two temperatures: one fitted to the soft gold for KL and Brier, one fitted to the hard label for expected calibration error and deferral.</li>
-<li><strong>A 0.8B to 2B cascade.</strong> The small model answers whenever its top probability clears 0.68, chosen on holdout; the rest go to the 2B. One decision in three never reaches the larger model and accuracy holds.</li>
+<li><strong>Trained on graded answers.</strong> LoRA fine-tuning against graded labels with a Brier term keeps the probabilities honest without a separate calibration step; the fitted temperature lands between 1.00 and 1.05.</li>
+<li><strong>One model, two scores.</strong> The same outputs are fitted twice: once to the graded labels, for KL and Brier, and once to whether the top answer was right, for calibration error and deferral.</li>
+<li><strong>A small-to-large cascade.</strong> The 0.8B answers when its top probability clears 0.68, a threshold picked on holdout; the rest go to the 2B. One decision in three never reaches the larger model, and accuracy holds.</li>
 </ul></div></section>
 <section class="pblock reveal" id="s2"><h2><span class="mono">03</span>What it measured</h2><div class="prose"><table>
 <thead><tr><th>Model</th><th class="num">Params</th><th class="num">Accuracy</th><th class="num">KL</th><th class="num">Brier</th><th class="num">Confidence ECE</th></tr></thead>
@@ -81,8 +81,8 @@
 <tr><td>Board, 3-4B entries</td><td class="num">3-4B</td><td class="num">0.808-0.8205</td><td class="num">0.077-0.301</td><td class="num">0.042-0.132</td><td class="num">-</td></tr>
 </tbody>
 </table>
-<p class="small" style="margin-top:12px">Typed Decisions benchmark: 400 test cases, 2,000 decisions, four workflows. Pramana is trained on the train split, so it is compared with other fine-tuned entries, not zero-shot rows.</p></div></section>
-<section class="pblock reveal" id="s3"><h2><span class="mono">04</span>Scope</h2><div class="prose"><p>The 3-4B board entries still edge out Pramana on raw accuracy. The claim here is calibration and cost, not a state-of-the-art score: the lowest KL and Brier of any fine-tuned entry listed, with a cascade that keeps accuracy while leaving the larger model idle for a third of decisions.</p></div></section>
+<p class="small" style="margin-top:12px">Typed Decisions: 400 test cases, 2,000 decisions, four workflows. Pramana is trained on the train split, so it is compared with other fine-tuned models, not zero-shot results.</p></div></section>
+<section class="pblock reveal" id="s3"><h2><span class="mono">04</span>Scope</h2><div class="prose"><p>The 3-4B board entries still score higher on raw accuracy. The claim is calibration and cost, not a state-of-the-art score: the lowest KL and Brier of any fine-tuned entry listed, and a cascade that keeps accuracy while the larger model handles two decisions in three.</p></div></section>
     <div class="pend reveal">
       <a class="report-cta" href="../reports/pramana/index.html">Read the full report <svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 4h7v7M12 4 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <div class="pnav">
